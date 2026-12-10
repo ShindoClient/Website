@@ -1,59 +1,110 @@
-<script lang="ts">
 
-    import {ArrowRight, Blocks, EighthNotes, Star, Zap} from '@lucide/svelte';
-    import Button from '#lib/components/ui/Button.svelte';
-    import Card from '#lib/components/ui/Card.svelte';
-    import Container from '#lib/components/ui/Container.svelte';
-    import Seo from '#lib/components/ui/Seo.svelte';
-    import {m} from '#lib/paraglide/messages.js';
+<script lang="ts">
+    import logo from '#lib/assets/logo.png';
+
+    let dots = $state(1);
+
+    // Dots animation is handled entirely by CSS.
 </script>
 
-<Seo title={m.home_title()} description={m.home_description()}/>
+<svelte:head>
+    <title>ShindoClient — Under Construction</title>
+    <meta name="description" content="Website is currently under construction."/>
+</svelte:head>
 
-<!-- Hero -->
-<section class="py-20 sm:py-28">
-    <Container size="md" class="text-center">
-        <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-6xl">
-            {m.home_hero_title()}
-        </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
-            {m.home_hero_subtitle()}
-        </p>
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Button href="/download" size="lg">
-                {m.home_cta_primary()}
-                <ArrowRight class="size-5"/>
-            </Button>
-            <Button href="/about" variant="secondary" size="lg">{m.home_cta_secondary()}</Button>
-        </div>
-    </Container>
-</section>
+<main class="relative flex min-h-screen items-center justify-center overflow-hidden bg-zinc-950 px-6 text-white">
+    <div class="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
+        <div class="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/10 blur-[100px]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    </div>
 
-<!-- Features -->
-<section class="pb-24">
-    <Container>
-        <h2 class="mb-8 text-center text-2xl font-semibold">{m.home_features_title()}</h2>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <Card title={m.feature_performance_title()} description={m.feature_performance_description()}>
-                {#snippet icon()}
-                    <Star class="size-5"/>
-                {/snippet}
-            </Card>
-            <Card title={m.feature_lightweight_title()} description={m.feature_lightweight_description()}>
-                {#snippet icon()}
-                    <Zap class="size-5"/>
-                {/snippet}
-            </Card>
-            <Card title={m.feature_spotify_title()} description={m.feature_spotify_description()}>
-                {#snippet icon()}
-                    <EighthNotes class="size-5"/>
-                {/snippet}
-            </Card>
-            <Card title={m.feature_more_title()} description={m.feature_more_description()}>
-                {#snippet icon()}
-                    <Blocks class="size-5"/>
-                {/snippet}
-            </Card>
+    <section class="relative flex w-full max-w-md flex-col items-center gap-8 text-center">
+        <header class=" flex flex-col items-center gap-3">
+            <div class="relative">
+                <img width="64" height="64" alt="ShindoClient logo" src={logo} class="relative z-10 rounded-2xl object-contain">
+            </div>
+
+            <h1 class="text-3xl font-bold tracking-tight">
+                ShindoClient
+            </h1>
+        </header>
+
+        <div class="flex flex-col items-center gap-3">
+
+            <p class="text-sm leading-relaxed text-zinc-400">
+                Something new is being built.
+                <br />
+                Stay tuned
+                <span class="animated-dots" aria-label="...">
+                    <span>.</span><span>.</span><span>.</span>
+                </span>
+            </p>
         </div>
-    </Container>
-</section>
+
+        <div class="w-48 space-y-3">
+            <div class="h-[3px] overflow-hidden rounded-full bg-zinc-800">
+                <div class="progress-bar h-full rounded-full bg-gradient-to-r from-purple-600 via-purple-400 to-indigo-400"></div>
+            </div>
+
+            <p class="text-[10px] font-medium uppercase tracking-[0.25em] text-zinc-600">
+                Work in progress
+            </p>
+        </div>
+    </section>
+</main>
+
+<style>
+
+
+    .animated-dots span {
+        animation: dot-blink 1.4s infinite;
+        opacity: 0.2;
+    }
+
+    .animated-dots span:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .animated-dots span:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    @keyframes dot-blink {
+        0%, 20% {
+            opacity: 0.2;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0.2;
+        }
+    }
+
+    .progress-bar {
+        width: 35%;
+        animation: progress 2.5s ease-in-out infinite;
+    }
+
+    @keyframes progress {
+        0% {
+            transform: translateX(-110%);
+        }
+        50% {
+            transform: translateX(190%);
+        }
+        100% {
+            transform: translateX(290%);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+        }
+    }
+</style>
