@@ -1,0 +1,10 @@
+.idea/
+node_modules/
+.svelte-kit/
+.vercel/
+build/
+target/
+.env
+.env.*
+!.env.example
+.DS_Store
