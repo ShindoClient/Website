@@ -1,3 +1,1 @@
 # Website
-
-## Credits and license
